@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Toutes les farms Minecraft</title>
+<meta name="claude:search" content="Guide en français des farms Minecraft, classées par catégorie. Chaque fiche donne les matériaux, le principe de construction, une recherche vidéo et une version à grande production.">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light;--bg:#dfe6dc;--card:#f6f8f3;--ink:#1d261f;--line:#5d6b5f;--go:#356b2c;--on:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1c2023;--card:#2b3135;--ink:#e8eee6;--line:#0c0e10;--go:#8fd16a;--on:#10200b}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1c2023;--card:#2b3135;--ink:#e8eee6;--line:#0c0e10;--go:#8fd16a;--on:#10200b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:20px 16px}h1,h2,h3{line-height:1.2}#g h2{grid-column:1/-1;margin:16px 0 0;font-size:1.25rem}h1{font-size:2rem;margin:0 0 12px}
+input,button,.btn{font:inherit;color:var(--ink);background:var(--card);border:3px solid var(--line);padding:8px 12px}
+input{width:100%}button,.btn{cursor:pointer;display:inline-block;text-decoration:none}
+button[aria-pressed=true],.btn{background:var(--go);color:var(--on)}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.slot{background:var(--card);border:3px solid var(--line);box-shadow:inset 3px 3px #ffffff30,inset -3px -3px #0003;padding:12px;text-align:center;color:inherit;text-decoration:none;font-weight:700}
+.slot span{display:block;font-size:2rem}.slot:hover{border-color:var(--go)}
+li{margin-bottom:4px}
+#g .slot{background:var(--c);color:#10180f}#g .slot:hover{border-color:var(--ink)}#g h2{border-bottom:6px solid var(--c)}
+.top{background:linear-gradient(120deg,#7ed957,#4fd2e8,#c79bff);color:#10180f;padding:16px;border:3px solid var(--line)}.top h1{margin:0}
+</style></head><body><main id="app"></main>
+<script>
+const C=["Ressources","Minerais","Nourriture","Butin de monstres","Blocs et arbres"];
+// catégorie|icône|nom|matériaux|construction|grande production
+const F=`0|⚙️|Fer|3 villageois, 3 lits, 1 zombie, verre, seaux d’eau, lave, coffre, entonnoirs|Enfermer les villageois avec leurs lits ; placer le zombie visible mais hors d’atteinte pour les effrayer ; les golems apparaissent, l’eau les pousse dans la lave et le fer tombe dans les entonnoirs|Empiler plusieurs modules assez éloignés pour former des villages distincts
+0|🎋|Canne à sucre|Cannes, sable, eau, observateurs, pistons, redstone, entonnoirs, coffre|Planter en ligne au bord de l’eau ; un observateur détecte la pousse et déclenche les pistons|Longues rangées sur plusieurs étages avec wagonnet à entonnoir
+0|🎍|Bambou|Bambou, terre, observateurs, pistons, redstone, entonnoirs|Même principe que la canne à sucre ; le bambou sert de combustible|Modules répétés reliés à des fours automatiques
+0|🌵|Cactus|Sable, cactus, barrières ou fils, eau, entonnoirs, coffre|Placer un bloc à côté de l’endroit où le cactus grandit : il se casse tout seul|Tour de nombreux étages, sans redstone
+0|🐝|Miel|Ruches, fleurs, distributeurs, cisailles ou fioles, comparateurs|Le comparateur détecte la ruche pleine et active le distributeur ; un feu de camp sous la ruche calme les abeilles|Mur de ruches avec tri des rayons et des fioles
+0|🐑|Laine|Moutons, blocs d’herbe, observateurs, distributeurs, cisailles, wagonnet à entonnoir|Quand le mouton broute, l’observateur déclenche le distributeur qui le tond|16 cellules, une par couleur
+0|🦑|Encre|Zone de rivière ou d’océan, eau, entonnoirs, magma|Plateforme d’apparition de poulpes avec système qui les tue et ramasse l’encre|Vider les eaux autour pour concentrer les apparitions
+1|💎|Or (piglins zombifiés)|Blocs pleins, trappes, œufs de tortue, entonnoirs ; dans le Nether, au-dessus du toit (Java)|Les plateformes font apparaître les piglins zombifiés, attirés vers une zone de mise à mort|Plusieurs grandes couches avec butin IV pour l’épée
+1|🟣|Améthyste|Géode, pistons, observateurs, blocs de slime ou de miel|Des pistons cassent les grappes adultes sans toucher aux blocs bourgeonnants|Machine volante qui balaie toute la géode ; minage Fortune III à la main pour plus d’éclats
+1|🔴|Redstone et glowstone|Hall de raid ou sorcières : hutte de marais, eau, entonnoirs|Les sorcières lâchent redstone, poudre lumineuse, sucre et fioles|Farm de sorcières couvrant toute la hutte, ou farm de raids
+1|🟢|Émeraudes (commerce)|Villageois, postes de travail, lits, farm de citrouilles, bâtons ou fer|Vendre des ressources farmées aux villageois ; les soigner après zombification baisse les prix|Hall de dizaines de villageois spécialisés
+2|🌾|Blé, carottes, patates|Terre labourée, eau, villageois fermier, wagonnet à entonnoir|Le fermier récolte et replante ; on intercepte la nourriture qu’il lance|Plusieurs champs de 9×9 empilés
+2|🎃|Citrouilles et melons|Graines, terre, observateurs, pistons, entonnoirs|L’observateur voit le fruit ou la tige changer et le piston casse le fruit|Longs modules dos à dos sur plusieurs étages
+2|🐔|Poulet cuit|Poules, entonnoir, distributeur, lave, comparateur|Les œufs sont lancés par le distributeur ; les adultes sont cuits par la lave|Plusieurs chambres reliées à un seul stockage
+2|🐄|Vaches et cuir|Vaches, blé, enclos, lave ou épée|Élever avec du blé puis tuer les adultes|Broyeur à entassement avec distributeur de blé
+2|🎣|Varech|Varech, eau, observateurs, pistons, fours, entonnoirs|Le varech est coupé, séché au four ; les blocs servent de combustible|Rangées géantes alimentant une batterie de fours
+3|💀|XP à spawner|Spawner zombie ou squelette, eau, entonnoirs, torches à retirer|Salle 9×9 autour du spawner, l’eau pousse les monstres dans une chute|Relier plusieurs spawners proches
+3|💥|Poudre à canon|Blocs, trappes, eau, entonnoirs, grande hauteur|Salles sombres à plafond bas pour les creepers, au-dessus de l’océan|Tour à nombreux étages avec chats pour faire fuir les creepers vers les trous
+3|👁️|Endermen (XP, perles)|Île de l’End, blocs, endermite, wagonnet, trappes|Une endermite attire les endermen qui tombent ; on les achève d’un coup|Plateformes larges et épée Butin III
+3|🔱|Noyés (cuivre)|Spawner ou rivière, eau, magma ou zone de frappe|Convertir des zombies en les immergeant ou exploiter les apparitions aquatiques ; les noyés lâchent du cuivre|Grande plateforme en biome de rivière ; les tridents ne viennent que des noyés apparus avec
+3|🟩|Slime|Chunk à slimes, plateformes, golems de fer, magma|Creuser sous la couche 40 ; les golems attirent les slimes|Vider tout le chunk, voire plusieurs chunks voisins
+3|🔥|Blazes|Forteresse du Nether, blocs, entonnoirs, épée|Enfermer le spawner et guider les blazes vers une fente de frappe|Utiliser deux spawners proches avec butin III
+3|🛡️|Gardiens (prismarine)|Monument océanique, éponges, sable, lave, portail|Assécher la zone d’apparition et amener les gardiens vers la mise à mort|Assécher tout le volume du monument
+3|📦|Shulkers (carapaces)|2 shulkers, 1 golem de fer, bateaux, blocs, entonnoirs, coffres, épée Butin III|Bloquer un shulker « reproducteur » dans un bateau ; placer un second shulker qui tire sur le golem ; faire passer ses projectiles sur le reproducteur, qui peut alors se dupliquer (Java 1.17 et plus) ; guider les nouveaux shulkers vers la zone de mise à mort|Collecte automatisée avec tri des carapaces ; limiter les shulkers proches, car ils réduisent les chances de duplication
+3|🚩|Raids|Avant-poste ou présage, villageois, lits, eau, lave|Déclencher des raids en boucle ; émeraudes, totems et redstone tombent. Mécanique souvent modifiée : suivre un tutoriel de votre version|Version empilée avec tri automatique
+4|🪨|Pierre et pavé|Eau, lave, pioche, pistons, TNT en option|La lave et l’eau recréent le bloc sans fin ; des pistons l’amènent devant vous|Générateur multi-pistons avec balise Célérité
+4|⬛|Basalte|Lave, sol des âmes, glace bleue, pistons (Nether ou Overworld)|La lave touchant la glace bleue sur sol des âmes crée du basalte|Plusieurs générateurs et machine volante
+4|🌳|Bois|Pousses, poudre d’os, pistons, observateurs, farm de mousse ou squelettes|Un arbre pousse, les pistons déplacent le tronc ; la TNT sert aux versions avancées|Farm d’arbres universelle à TNT (Java)
+4|❄️|Neige|Golem de neige, bloc, pelle, entonnoirs|Le golem pose de la neige en continu, on la casse à la pelle|Plusieurs golems autour d’un poste unique
+4|🟤|Boue et argile|Distributeur avec fiole d’eau, terre, stalactite, chaudron|L’eau change la terre en boue ; posée sur un bloc avec stalactite dessous, elle devient argile|Lignes avec pistons qui remplissent de grands stocks`.split('\n').map(l=>l.split('|'));
+const K=['#ffb45c','#6fdcf0','#f7dc5a','#d3a6ff','#8fe070'];
+// quantités indicatives, même ordre que F
+const Q=`3 villageois, 3 lits, 1 zombie, 1 étiquette, 128 blocs, 32 verres, 4 seaux d’eau, 1 seau de lave, 4 entonnoirs, 2 coffres
+16 cannes, 16 sables, 2 seaux d’eau, 16 observateurs, 16 pistons, 16 poudres de redstone, 8 entonnoirs, 1 coffre, 64 blocs
+16 bambous, 16 terres, 16 observateurs, 16 pistons, 16 poudres de redstone, 8 entonnoirs, 1 coffre, 64 blocs
+16 sables, 16 cactus, 16 barrières, 1 seau d’eau, 2 entonnoirs, 1 coffre
+4 ruches, 8 fleurs, 4 distributeurs, 4 cisailles, 4 comparateurs, 8 poudres de redstone, 4 feux de camp, 2 coffres
+16 moutons, 16 blocs d’herbe, 16 observateurs, 16 distributeurs, 16 cisailles, 16 rails, 1 wagonnet à entonnoir, 128 blocs
+128 blocs, 4 seaux d’eau, 8 entonnoirs, 16 blocs de magma, 2 coffres
+1000 blocs, 200 trappes, 1 œuf de tortue, 8 entonnoirs, 4 coffres
+1 géode, 32 pistons, 32 observateurs, 64 blocs de slime, 16 blocs de miel, 2 coffres
+1 hutte de marais, 600 blocs, 8 seaux d’eau, 16 entonnoirs, 4 coffres
+10 villageois, 10 lits, 10 postes de travail, 128 blocs
+81 cases de terre par champ, 80 graines, 1 seau d’eau, 2 villageois, 1 wagonnet à entonnoir, 16 rails, 2 coffres
+16 graines, 32 terres, 16 observateurs, 16 pistons, 16 poudres de redstone, 8 entonnoirs, 1 coffre
+16 poules, 2 entonnoirs, 1 distributeur, 1 seau de lave, 1 comparateur, 3 poudres de redstone, 1 coffre, 20 blocs
+2 vaches au minimum, 64 blés, 32 barrières, 1 portillon, 1 épée
+32 varechs, 2 seaux d’eau, 32 observateurs, 32 pistons, 32 poudres de redstone, 3 fours, 16 entonnoirs, 2 coffres
+1 spawner, 200 blocs, 2 seaux d’eau, 2 entonnoirs, 2 coffres
+2000 blocs, 500 trappes, 16 seaux d’eau, 8 entonnoirs, 4 coffres
+1000 blocs, 1 endermite, 1 étiquette, 1 wagonnet, 64 trappes, 4 entonnoirs, 2 coffres
+500 blocs, 4 seaux d’eau, 8 entonnoirs, 2 coffres
+1 chunk à slimes, 3 golems de fer (12 blocs de fer et 3 citrouilles), 16 blocs de magma, 256 blocs, 8 entonnoirs
+1 spawner, 128 blocs, 4 entonnoirs, 2 coffres, 1 épée
+1 monument, 64 éponges, 2000 sables, 64 seaux de lave, 1 portail (10 obsidiennes), 16 entonnoirs
+2 shulkers, 1 golem de fer (4 blocs de fer et 1 citrouille), 2 bateaux, 128 blocs, 8 entonnoirs, 2 coffres, 1 épée Butin III
+20 villageois, 20 lits, 256 blocs, 8 seaux d’eau, 16 entonnoirs, 4 coffres
+1 seau d’eau, 1 seau de lave, 1 pioche, 16 blocs
+1 seau de lave, 1 sol des âmes, 1 glace bleue, 1 piston, 10 blocs
+16 pousses, 64 poudres d’os, 4 pistons, 4 observateurs, 16 poudres de redstone, 64 blocs
+1 golem de neige (2 blocs de neige et 1 citrouille), 1 pelle, 1 entonnoir, 1 coffre, 8 blocs
+1 distributeur, 16 fioles d’eau, 16 terres, 16 stalactites, 16 chaudrons`.split('\n');
+let cat=-1,q='';
+const $=document.getElementById('app'),norm=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
+const yt=s=>'https://www.youtube.com/results?search_query='+encodeURIComponent(s);
+function list(){document.getElementById('g').innerHTML=C.map((c,n)=>{if(cat>=0&&cat!==n)return'';const h=F.map((f,i)=>+f[0]===n&&norm(f[2]).includes(norm(q))?`<a class="slot" style="--c:${K[n]}" href="#farm-${i}"><span>${f[1]}</span>${f[2]}</a>`:'').join('');return h&&`<h2 style="--c:${K[n]}">${c}</h2>${h}`}).join('')||'<p>Aucune farm trouvée. Essayez un autre mot.</p>'}
+function render(){const m=location.hash.match(/^#farm-(\d+)$/),f=m&&F[m[1]];
+if(f){$.innerHTML=`<a class="btn" href="#accueil">Toutes les farms</a><h1>${f[1]} ${f[2]}</h1><h2>Matériaux</h2><p>Quantités indicatives pour une version de base ; elles changent selon le tutoriel.</p><ul>${Q[m[1]].split(', ').map(x=>`<li>${x}</li>`).join('')}</ul><h2>Construction</h2><ol>${f[4].split(' ; ').map(x=>`<li>${x}</li>`).join('')}</ol><h2>Vidéo</h2><a class="btn" target="_blank" rel="noopener" href="${yt('tuto farm '+f[2]+' Minecraft')}">Voir les tutoriels sur YouTube</a><h2>Grande production</h2><p>${f[5]}.</p><a class="btn" target="_blank" rel="noopener" href="${yt('grosse farm '+f[2]+' Minecraft haut rendement')}">Voir les grandes farms en vidéo</a>`;scrollTo(0,0);return}
+$.innerHTML=`<div class="top"><h1>⛏️ Toutes les farms Minecraft</h1><p>${F.length} farms, surtout pour l’édition Java. Vérifiez que le tutoriel correspond à votre version.</p></div><br><input id="s" placeholder="Chercher une farm" aria-label="Chercher une farm" value=""><nav>${['Tout',...C].map((c,i)=>`<button data-c="${i-1}" aria-pressed="${cat===i-1}">${c}</button>`).join('')}</nav><div class="grid" id="g"></div>`;
+const s=document.getElementById('s');s.value=q;s.oninput=()=>{q=s.value;list()};
+$.querySelectorAll('button').forEach(b=>b.onclick=()=>{cat=+b.dataset.c;render()});list()}
+onhashchange=render;render();
+</script></body></html>
